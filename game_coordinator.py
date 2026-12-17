@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import steam.monkey
+steam.monkey.patch_minimal()
+
 import asyncio
 import datetime as dt
 import sys
@@ -442,6 +445,5 @@ if __name__ == '__main__':
         uvloop.run(main())
     except ImportError:
         asyncio.run(main())
-    # why not `asyncio.run`? short answer: https://pastebin.com/qTECqGwq
-    asyncio.get_event_loop().run_until_complete(main())
-    sys.exit(exit_code)
+    finally:
+        sys.exit(exit_code)
