@@ -1,18 +1,13 @@
 import asyncio
 import datetime as dt
-import platform
 from functools import wraps
+import sys
 
 import requests
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 import pandas as pd
 # noinspection PyPackageRequirements
 from pyrogram import Client, idle
-if platform.system() == 'Linux':
-    # noinspection PyPackageRequirements,PyUnresolvedReferences
-    import uvloop
-
-    uvloop.install()
 
 import config
 from dcatlas import DatacenterAtlas
@@ -202,4 +197,12 @@ async def main():
 
 
 if __name__ == '__main__':
-    asyncio.get_event_loop().run_until_complete(main())
+    try:
+        # noinspection PyPackageRequirements,PyUnresolvedReferences
+        import uvloop
+
+        uvloop.run(main())
+    except ImportError:
+        asyncio.run(main())
+    finally:
+        sys.exit(exit_code)
