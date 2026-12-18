@@ -109,7 +109,7 @@ async def update_cache_info():
 
     caching.dump_cache(config.CORE_CACHE_FILE_PATH, cache)
 
-        
+
 @scheduler.scheduled_job('cron',
                          hour=execution_cron.hour, minute=execution_cron.minute, second=0,
                          misfire_grace_time=MISFIRE_GRACE_TIME)
