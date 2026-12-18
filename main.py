@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import asyncio
 import datetime as dt
-import sys
 import traceback
 from json import JSONDecodeError
 from typing import TYPE_CHECKING
