@@ -76,7 +76,7 @@ def build_and_save_graph(player_chart_cache_path: Path, gc_cache_path: Path, ima
     marks_count = len(old_player_data.index)
     if marks_count >= MAX_ONLINE_MARKS:
         remove_marks = marks_count - MAX_ONLINE_MARKS
-        old_player_data.drop(range(remove_marks + 1), axis=0, inplace=True)
+        old_player_data = old_player_data.drop(range(remove_marks + 1), axis=0)
 
     with open(gc_cache_path, encoding='utf-8') as f:
         player_count = json.load(f).get('online_players', 0)
