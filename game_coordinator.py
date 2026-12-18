@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import steam.monkey
+
 steam.monkey.patch_minimal()
 
 import asyncio
@@ -10,11 +11,11 @@ import time
 from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
 
+import gevent
+import httpx
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.schedulers.gevent import GeventScheduler
 from csgo.client import CSGOClient
-import gevent
-import httpx
 from pyrogram import Client
 from pyrogram.types import LinkPreviewOptions
 from steam.client import SteamClient
@@ -374,7 +375,8 @@ def request_shutdown(code: int = 0):
 
 
 async def mainloop():
-    from signal import signal as signal_fn, Signals, SIGINT, SIGTERM, SIGABRT
+    from signal import SIGABRT, SIGINT, SIGTERM, Signals
+    from signal import signal as signal_fn
 
     loop = asyncio.get_running_loop()
 

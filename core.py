@@ -1,11 +1,12 @@
 import asyncio
 import datetime as dt
-from functools import wraps
 import sys
+from functools import wraps
 
+import pandas as pd
 import requests
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
-import pandas as pd
+
 # noinspection PyPackageRequirements
 from pyrogram import Client, idle
 
@@ -14,8 +15,14 @@ from dcatlas import DatacenterAtlas
 from functions import caching, utime
 from functions.ulogging import *
 from l10n import locale
-from utypes import GameServers, State, SteamWebAPI, ExchangeRate
-from utypes import LeaderboardStats, LEADERBOARD_API_REGIONS
+from utypes import (
+    LEADERBOARD_API_REGIONS,
+    ExchangeRate,
+    GameServers,
+    LeaderboardStats,
+    State,
+    SteamWebAPI,
+)
 
 execution_start_dt = dt.datetime.now()
 execution_cron = (execution_start_dt + dt.timedelta(minutes=2)).replace(second=0)

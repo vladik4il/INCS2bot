@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import asyncio
 import datetime as dt
-from json import JSONDecodeError
+import sys
 import traceback
+from json import JSONDecodeError
 from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
 
@@ -11,38 +12,57 @@ from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from babel.dates import format_datetime
 from csxhair import Crosshair
 from pyrogram import filters
-from pyrogram.enums import ChatType, ChatAction, ParseMode
+from pyrogram.enums import ChatAction, ChatType, ParseMode
 from pyrogram.errors import MessageDeleteForbidden, MessageNotModified, PeerIdInvalid
-from pyrogram.types import (CallbackQuery, Message, LinkPreviewOptions, InputMediaAudio,
-                            InputMediaDocument, InputMediaPhoto, InputMediaVideo, InputMediaAnimation,
-                            InputMediaVoiceNote)
-# noinspection PyUnresolvedReferences
-from pyropatch import pyropatch  # do not remove this!!
+from pyrogram.types import (
+    CallbackQuery,
+    InputMediaAnimation,
+    InputMediaAudio,
+    InputMediaDocument,
+    InputMediaPhoto,
+    InputMediaVideo,
+    InputMediaVoiceNote,
+    LinkPreviewOptions,
+    Message,
+)
+from pyropatch import pyropatch  # do not remove this!!  # noqa: F401 # noinspection PyUnresolvedReferences
 from telegraph.aio import Telegraph
 
+import config
+import keyboards
 from bottypes import BotClient, ExtendedIKB, ExtendedIKM
 from bottypes.logger import ReplyBackBotLogger
-import config
-from dcatlas import DatacenterAtlas
 from db import db_session
+from dcatlas import DatacenterAtlas
 from functions import caching, info_formatters, utime
 from functions.decorators import ignore_message_not_modified
 from functions.locale import get_available_languages
 from functions.telegram import correct_message_entities
 from functions.ulogging import *
-import keyboards
-# noinspection PyPep8Naming
-from l10n import LocaleKeys as LK, locale as lc
-from utypes import (DatacenterVariation,
-                    GameServers, GameVersion, LeaderboardStats,
-                    ProfileInfo,
-                    States, UserGameStats, drop_cap_reset_timer, LeaderboardCache)
-from utypes.gun_info import load_gun_infos
-from utypes.profiles import ErrorCode, FACEITRequestsHandler, ParseUserStatsError  # to clearly indicate relation
 
+# noinspection PyPep8Naming
+from l10n import LocaleKeys as LK
+from l10n import locale as lc
+from utypes import (
+    DatacenterVariation,
+    GameServers,
+    GameVersion,
+    LeaderboardCache,
+    LeaderboardStats,
+    ProfileInfo,
+    States,
+    UserGameStats,
+    drop_cap_reset_timer,
+)
+from utypes.gun_info import load_gun_infos
+from utypes.profiles import (  # to clearly indicate relation
+    ErrorCode,
+    FACEITRequestsHandler,
+    ParseUserStatsError,
+)
 
 if TYPE_CHECKING:
-    from typing import Callable
+    from collections.abc import Callable
 
     from bottypes import UserSession
     from utypes import GunInfo

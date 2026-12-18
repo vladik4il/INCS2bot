@@ -5,18 +5,18 @@ import time
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-import requests
-from apscheduler.schedulers.blocking import BlockingScheduler
-from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.cm import ScalarMappable
-import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
-from matplotlib.ticker import FixedFormatter
 import pandas as pd
+import requests
 import seaborn as sns
+from apscheduler.schedulers.blocking import BlockingScheduler
+from matplotlib.cm import ScalarMappable
+from matplotlib.colors import LinearSegmentedColormap, Normalize
+from matplotlib.dates import DateFormatter, DayLocator
+from matplotlib.ticker import FixedFormatter
 
 import config
-from functions import utime, caching
+from functions import caching, utime
 from functions.ulogging import *
 
 if TYPE_CHECKING:
@@ -32,7 +32,7 @@ logger = get_logger(f'{config.NAME}.graph')
 scheduler = BlockingScheduler()
 
 cmap = LinearSegmentedColormap.from_list('custom', ((1, 1, 0), (1, 0, 0)), N=100)
-norm = plt.Normalize(0, PLAYER_LIMIT)
+norm = Normalize(0, PLAYER_LIMIT)
 mappable = ScalarMappable(norm=norm, cmap=cmap)
 
 y_axis_ticks = tuple(range(0, PLAYER_LIMIT, 250_000))
@@ -40,8 +40,8 @@ y_axis_ticks = tuple(range(0, PLAYER_LIMIT, 250_000))
 colorbar_ticks_format = FixedFormatter(('0', '250K', '500K', '750K', '1M', '1.25M', '1.5M', '1.75M', '2M+'))
 fig_ticks_format = tuple('' for _ in y_axis_ticks)
 
-x_major_locator = mdates.DayLocator()
-x_major_formatter = mdates.DateFormatter('%b %d')
+x_major_locator = DayLocator()
+x_major_formatter = DateFormatter('%b %d')
 
 
 def upload_image_online(image: BinaryIO, host: str) -> dict[str, ...]:
@@ -90,9 +90,6 @@ def build_and_save_graph(player_chart_cache_path: Path, gc_cache_path: Path, ima
     new_player_data = pd.concat([old_player_data, temp_player_data])
 
     new_player_data.to_csv(player_chart_cache_path, index=False)
-
-    fig: plt.Figure
-    ax: plt.Axes
 
     sns.set_style('whitegrid')
 
