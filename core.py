@@ -205,4 +205,4 @@ if __name__ == '__main__':
     except ImportError:
         asyncio.run(main())
     finally:
-        sys.exit(exit_code)
+        sys.exit()
